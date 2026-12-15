@@ -49,8 +49,10 @@ docker compose up -d --build
 docker compose --profile agent up -d --build
 ```
 
-Open `http://<host>:8010` (or your `WEB_PORT`). Without Clerk keys the dashboard
-runs in single-owner demo mode as `OWNER_EMAIL`.
+Open `http://127.0.0.1:8010` (or your `WEB_PORT`). The dashboard binds to
+`WEB_BIND_IP` (default `127.0.0.1`); set it to your Tailscale IP or `0.0.0.0` if
+you need to reach it from another machine. Without Clerk keys the dashboard runs
+in single-owner demo mode as `OWNER_EMAIL`.
 
 ## Configuration
 
@@ -64,6 +66,8 @@ documented list. The essentials:
   marks an agent offline (default: 90 seconds).
 - `HOMESHARD_MAGIC_DNS` — the hostname players connect to (e.g. your Tailscale
   MagicDNS name); shown in the dashboard.
+- `WEB_BIND_IP` — the IP the dashboard binds to (default `127.0.0.1`). Use your
+  **Tailscale IP** or `0.0.0.0` to expose it beyond localhost.
 - `HOMESHARD_GAME_BIND_IP` — the IP game ports bind to. Use your **Tailscale IP**
   to keep servers private, or `0.0.0.0` to expose them on all interfaces.
 - `HOST_INSTANCES_DIR`, `HOST_COLD_DIR` — where live worlds and archives live.
