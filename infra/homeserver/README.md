@@ -38,7 +38,8 @@ docker compose --profile agent up -d --build
 ```
 
 The `migrate` service records and applies each `apps/web/drizzle/*.sql` file once,
-in filename order. The dashboard listens on `WEB_PORT` (8010 by default).
+in filename order. The dashboard listens on `WEB_BIND_IP:WEB_PORT` (defaults to
+`127.0.0.1:8010`); set `WEB_BIND_IP` to your Tailscale IP or `0.0.0.0` if needed.
 
 ## Networking & privacy
 

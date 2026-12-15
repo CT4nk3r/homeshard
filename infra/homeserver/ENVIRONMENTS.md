@@ -57,6 +57,8 @@ set `PROMOTE_LIVE=1` after applying its own protected-environment approval.
   Postgres volumes and service containers are independent.
 - Preview defaults to dashboard port `8011` and game ports `25700-25799`; live
   defaults to `8010` and `25600-25699`.
+- Both dashboards bind to `WEB_BIND_IP` (default `127.0.0.1`). Set it to your
+  Tailscale IP or `0.0.0.0` if the dashboard should be reachable remotely.
 - Instance, cold, staging, and missing-mod directories are separate.
 - Release deployment uses `--no-build`, ensuring live runs the same image tags
   tested in preview.
